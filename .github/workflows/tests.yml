@@ -1,0 +1,27 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install lint/type-check tools
+        run: pip install pyflakes mypy
+      - name: Lint (pyflakes)
+        run: python -m pyflakes assembler.py disassembler.py opcodes.py tests
+      - name: Type check (mypy)
+        run: python -m mypy assembler.py disassembler.py opcodes.py
+      - name: Golden-file example tests
+        run: python tests/run_tests.py
+      - name: Unit tests (errors, round-trip)
+        run: python -m unittest discover -s tests -p "test_*.py" -v

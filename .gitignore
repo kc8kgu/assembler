@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+/output.bin
+/tests/outputs/
+
+# Editor: keep shared settings.json, ignore personal/machine-specific files
+.vscode/*
+!.vscode/settings.json

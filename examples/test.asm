@@ -1,0 +1,5 @@
+org 0x7C00
+mov ax, 0x1234
+mov bx, ax
+jmp 0x7C0A
+hlt
